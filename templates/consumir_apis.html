@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consumo de APIs</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='Multimedia/logo.png') }}" alt="IDEAM Logo">
+    </div>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="#">Definiciones</a></li>
+        <li><a href="#">Tecnologías</a></li>
+      </ul>
+    </nav>
+
+    <div class="search-box">
+      <input type="text" placeholder="Buscar...">
+    </div>
+  </header>
+
+  <!-- Script scroll -->
+  <script>
+    window.addEventListener("scroll", function(){
+      const header = document.getElementById("header");
+      header.classList.toggle("scrolled", window.scrollY > 50);
+    });
+  </script>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <section class="contenido-npm">
+    <h1 class="titulo-principal">
+      <i class="fas fa-plug"></i> Consumo de APIs
+    </h1>
+
+    <p class="intro-text">
+      Las APIs permiten que diferentes aplicaciones se comuniquen.  
+      Consumir APIs es esencial para obtener datos externos y usarlos en páginas, apps y sistemas web.
+    </p>
+
+    <!-- SECCIÓN 1 -->
+    <div class="card-info">
+      <h2><i class="fas fa-cloud-download-alt"></i> ¿Para qué consumir APIs?</h2>
+      <p>
+        Consumir APIs sirve para obtener información desde servicios externos y utilizarla en tu aplicación.
+        Las APIs permiten acceder a datos actualizados sin tener que almacenarlos en tu propio servidor.
+      </p>
+
+      <ul>
+        <li>Obtener datos en tiempo real (clima, geolocalización, etc.)</li>
+        <li>Conectarse con plataformas externas (Google, GitHub, Facebook)</li>
+        <li>Integrar servicios como pagos, mapas o autenticación</li>
+        <li>Reducir carga en el backend usando servicios externos</li>
+      </ul>
+    </div>
+
+    <!-- SECCIÓN 2 -->
+    <div class="card-info">
+      <h2><i class="fas fa-code"></i> ¿Para qué usar Fetch API con JavaScript?</h2>
+      <p>
+        La <strong>Fetch API</strong> es la forma moderna de hacer solicitudes HTTP desde JavaScript.
+        Permite obtener datos desde una API de forma sencilla, usando promesas.
+      </p>
+
+      <p>Características principales:</p>
+
+      <ul>
+        <li>Fácil de usar</li>
+        <li>Basado en promesas (más moderno que XMLHttpRequest)</li>
+        <li>Permite manejar respuestas JSON fácilmente</li>
+        <li>Compatible con la mayoría de navegadores</li>
+      </ul>
+
+      <p><strong>Ejemplo básico usando Fetch:</strong></p>
+
+      <pre class="codigo">
+fetch("https://api.example.com/datos")
+  .then(res => res.json())
+  .then(data => console.log(data));
+      </pre>
+    </div>
+
+    <!-- SECCIÓN 3 -->
+    <div class="card-info">
+      <h2><i class="fas fa-database"></i> Manejo de datos en JSON</h2>
+
+      <p>
+        JSON (JavaScript Object Notation) es el formato estándar para enviar y recibir datos en APIs.
+        Es ligero, fácil de leer y compatible con casi todos los lenguajes.
+      </p>
+
+      <p>Ventajas de JSON:</p>
+
+      <ul>
+        <li>Fácil de convertir a objetos en JavaScript</li>
+        <li>Más ligero que XML</li>
+        <li>Ideal para enviar datos entre frontend y backend</li>
+      </ul>
+
+      <p><strong>Ejemplo de JSON:</strong></p>
+
+      <pre class="codigo">
+{
+  "nombre": "Juan",
+  "edad": 22,
+  "ciudad": "Bogotá"
+}
+      </pre>
+
+      <p><strong>Convertir JSON a objeto con JavaScript:</strong></p>
+
+      <pre class="codigo">
+let persona = JSON.parse('{"nombre":"Juan", "edad":22}');
+console.log(persona.nombre);
+      </pre>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer2">
+    <div class="footer2-content">
+
+      <div class="footer2-section about">
+        <h3>Universidad de investigación y desarrollo</h3>
+        <p>
+          Institución de educación superior privada en Colombia, ofrece programas técnicos, tecnológicos, profesionales y de posgrado
+        </p>
+      </div>
+
+      <div class="footer2-section links">
+        <h3>Enlaces Rápidos</h3>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="#">Definiciones</a></li>
+          <li><a href="#">Tecnologías</a></li>
+        </ul>
+      </div>
+
+      <div class="footer2-section contact">
+        <h3>Contacto</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Calle 9 No. 23 - 55 Bucaramanga</p>
+        <p><i class="fas fa-phone"></i> 607 635 25 25</p>
+        <p><i class="fas fa-envelope"></i> contacto@udi.edu.co</p>
+
+        <div class="footer2-socials">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer2-bottom">
+      © 2025 UDI - Todos los derechos reservados
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='diseño.js') }}"></script>
+</body>
+</html>

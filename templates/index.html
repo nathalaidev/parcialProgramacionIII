@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IDEAM</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='Multimedia/logo.png') }}" alt="IDEAM Logo">
+    </div>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Definiciones</a></li>
+        <li><a href="#">Tecnologías</a></li>
+      </ul>
+    </nav>
+
+    <div class="search-box">
+      <input type="text" placeholder="Buscar...">
+    </div>
+  </header>
+
+  <!-- Script scroll -->
+  <script>
+    window.addEventListener("scroll", function(){
+      const header = document.getElementById("header");
+      header.classList.toggle("scrolled", window.scrollY > 50);
+    });
+  </script>
+
+  <!-- CARRUSEL -->
+  <div class="carousel-container">
+    <div class="carousel-slide active">
+      <iframe width="1890" height="1034" 
+        src="https://www.youtube.com/embed/9Q2JDISDUe8?autoplay=1&mute=1"
+        allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+
+    <div class="carousel-slide">
+      <img src="{{ url_for('static', filename='Multimedia/html.jpg') }}" alt="Imagen 1">
+    </div>
+
+    <div class="carousel-slide">
+      <img src="{{ url_for('static', filename='Multimedia/css.png') }}" alt="Imagen 2">
+    </div>
+
+    <div class="carousel-slide">
+      <img src="{{ url_for('static', filename='Multimedia/js.jpg') }}" alt="Imagen 3">
+    </div>
+
+    <a class="prev">&#10094;</a>
+    <a class="next">&#10095;</a>
+  </div>
+
+  <script src="{{ url_for('static', filename='diseño.js') }}"></script>
+
+
+  <!-- CARDS PRINCIPALES -->
+  <section class="action-buttons">
+
+    <!-- NPM -->
+    <a href="/npm">
+      <div class="card brigadas">
+        <div class="card-img" style="background-image: url('{{ url_for('static', filename='Multimedia/npm.png') }}');"></div>
+        <div class="card-text">NPM con NODE.JS</div>
+      </div>
+    </a>
+
+    <!-- SERVIDORES WEB -->
+    <a href="/servidores">
+      <div class="card arboles">
+        <div class="card-img" style="background-image: url('{{ url_for('static', filename='Multimedia/servidores.jpg') }}');"></div>
+        <div class="card-text">Servidores WEB</div>
+      </div>
+    </a>
+
+    <!-- CONSUMIR APIs -->
+    <a href="/consumir_apis">
+      <div class="card plantas">
+        <div class="card-img" style="background-image: url('{{ url_for('static', filename='Multimedia/api.jpg') }}');"></div>
+        <div class="card-text">Consumir APIs</div>
+      </div>
+    </a>
+
+    <!-- HTML + API REST -->
+    <a href="/html_api_rest">
+      <div class="card reportes">
+        <div class="card-img" style="background-image: url('{{ url_for('static', filename='Multimedia/htmlccsjs.png') }}');"></div>
+        <div class="card-text">HTML, API REST Y JS</div>
+      </div>
+    </a>
+
+    <!-- PROGRAMACIÓN JS -->
+    <a href="/javascript">
+      <div class="card noticias">
+        <div class="card-img" style="background-image: url('{{ url_for('static', filename='Multimedia/jss.png') }}');"></div>
+        <div class="card-text">Programación JS</div>
+      </div>
+    </a>
+
+  </section>
+
+
+  <!-- GALERÍA DE IMÁGENES -->
+  <section class="galeria">
+    <h2>TECNOLOGIAS USADAS</h2>
+
+    <div class="galeria-grid">
+
+      <div class="galeria-item">
+        <img src="{{ url_for('static', filename='Multimedia/flask.png') }}" alt="Imagen 1">
+      </div>
+
+      <div class="galeria-item">
+        <img src="{{ url_for('static', filename='Multimedia/vscode.png') }}" alt="Imagen 2">
+      </div>
+
+      <div class="galeria-item">
+        <img src="{{ url_for('static', filename='Multimedia/python.jpg') }}" alt="Imagen 3">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox">
+    <span class="close">&times;</span>
+    <img id="lightbox-img" src="" alt="Imagen ampliada">
+  </div>
+
+  <!-- SECCIÓN INFO FLASK -->
+  <div class="container">
+    <img src="{{ url_for('static', filename='Multimedia/flaskgrande.png') }}" alt="IDEAM">
+
+    <div class="text">
+      <h2>¿QUÉ ES FLASK?</h2>
+      <p>
+        Flask es un microframework de Python para desarrollar aplicaciones web de forma sencilla y flexible.
+        Es ligero, fácil de aprender y permite agregar componentes opcionales como bases de datos,
+        autenticación o plantillas. Es ideal para proyectos pequeños y medianos gracias a su arquitectura modular.
+      </p>
+    </div>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer class="footer2">
+    <div class="footer2-content">
+
+      <div class="footer2-section about">
+        <h3>Universidad de investigacion y desarrollo</h3>
+        <p>
+          Institución de educación superior privada en Colombia, ofrece programas técnicos, tecnológicos, profesionales y de posgrado
+        </p>
+      </div>
+
+      <div class="footer2-section links">
+        <h3>Enlaces Rápidos</h3>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Definiciones</a></li>
+          <li><a href="#">Tecnologías</a></li>
+        </ul>
+      </div>
+
+      <div class="footer2-section contact">
+        <h3>Contacto</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Calle 9 No. 23 - 55 Bucaramanga</p>
+        <p><i class="fas fa-phone"></i> 607 635 25 25</p>
+        <p><i class="fas fa-envelope"></i> contacto@udi.edu.co</p>
+
+        <div class="footer2-socials">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer2-bottom">
+      © 2025 UDI - Todos los derechos reservados
+    </div>
+  </footer>
+
+</body>
+</html>

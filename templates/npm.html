@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NPM con Node.js</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='Multimedia/logo.png') }}" alt="IDEAM Logo">
+    </div>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="#">Definiciones</a></li>
+        <li><a href="#">Tecnologías</a></li>
+      </ul>
+    </nav>
+
+    <div class="search-box">
+      <input type="text" placeholder="Buscar...">
+    </div>
+  </header>
+
+  <!-- Script scroll -->
+  <script>
+    window.addEventListener("scroll", function(){
+      const header = document.getElementById("header");
+      header.classList.toggle("scrolled", window.scrollY > 50);
+    });
+  </script>
+
+  <!-- SECCIÓN BONITA -->
+  <section class="npm-section">
+
+    <h1 class="title-npm">NPM con Node.js</h1>
+
+    <p class="intro-npm">
+      Node.js y NPM son herramientas esenciales en el desarrollo web moderno. Permiten crear servidores,
+      gestionar dependencias y conectar el Frontend con el Backend de forma ágil y profesional.
+    </p>
+
+    <!-- TARJETA 1 -->
+    <div class="npm-card">
+      <h2>¿Qué es NPM con Node.js?</h2>
+      <p>
+        Node.js es un entorno que permite ejecutar JavaScript fuera del navegador, ideal para crear aplicaciones
+        del lado del servidor.  
+        Junto a él se usa NPM (<b>Node Package Manager</b>), un gestor de paquetes que facilita instalar librerías,
+        módulos y herramientas que aceleran el desarrollo.
+      </p>
+    </div>
+
+    <!-- TARJETA 2 -->
+    <div class="npm-card">
+      <h2>Configuración de un entorno de desarrollo</h2>
+      <p>
+        Configurar un entorno con Node.js consiste en instalar Node, iniciar un proyecto con
+        <code>npm init</code> y generar el archivo <code>package.json</code>, que administra dependencias,
+        scripts y configuraciones base del proyecto.
+      </p>
+    </div>
+
+    <!-- TARJETA 3 -->
+    <div class="npm-card">
+      <h2>Creación de un servidor web con Node.js</h2>
+      <p>
+        Node.js permite construir servidores web utilizando el módulo <code>http</code> o frameworks
+        como Express.  
+        Estos servidores reciben solicitudes, procesan datos y devuelven respuestas al navegador,
+        formando el corazón de una API o aplicación web completa.
+      </p>
+    </div>
+
+    <!-- TARJETA 4 -->
+    <div class="npm-card">
+      <h2>Conexión entre Frontend y Backend</h2>
+      <p>
+        La conexión se realiza mediante APIs creadas en Node.js.  
+        El Frontend envía solicitudes con <code>fetch</code> o <code>axios</code>, y el Backend responde
+        generalmente con datos en formato JSON, permitiendo aplicaciones dinámicas e interactivas.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer2">
+    <div class="footer2-content">
+
+      <div class="footer2-section about">
+        <h3>Universidad de investigación y desarrollo</h3>
+        <p>
+          Institución de educación superior privada en Colombia, ofrece programas técnicos, tecnológicos,
+          profesionales y de posgrado.
+        </p>
+      </div>
+
+      <div class="footer2-section links">
+        <h3>Enlaces Rápidos</h3>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="#">Definiciones</a></li>
+          <li><a href="#">Tecnologías</a></li>
+        </ul>
+      </div>
+
+      <div class="footer2-section contact">
+        <h3>Contacto</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Calle 9 No. 23 - 55 Bucaramanga</p>
+        <p><i class="fas fa-phone"></i> 607 635 25 25</p>
+        <p><i class="fas fa-envelope"></i> contacto@udi.edu.co</p>
+
+        <div class="footer2-socials">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer2-bottom">
+      © 2025 UDI - Todos los derechos reservados
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='diseño.js') }}"></script>
+
+</body>
+</html>
